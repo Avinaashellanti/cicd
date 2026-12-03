@@ -1,10 +1,11 @@
 
-name:  Build Workflow
+name: Build WF
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   Build:
@@ -13,8 +14,15 @@ jobs:
       - name: Code Checkout
         uses: actions/checkout@v4
 
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
       - name: Maven Build
-        run: mvn install
+        run: mvn -f vprofile-project/pom.xml install
 
   Testing:
     runs-on: ubuntu-latest
@@ -23,8 +31,15 @@ jobs:
       - name: Code Checkout
         uses: actions/checkout@v4
 
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
       - name: Run Tests
-        run: mvn test
+        run: mvn -f vprofile-project/pom.xml test
 
       - name: Checkstyle
-        run: mvn checkstyle:checkstyle
+        run: mvn -f vprofile-project/pom.xml checkstyle:checkstyle
